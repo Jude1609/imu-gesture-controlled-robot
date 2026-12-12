@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR; bgcolor="#0b1220"; pad=0.3; nodesep=0.35; ranksep=0.6;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#22d3ee", fillcolor="#0f1b2d", fontcolor="#e6f6ff", penwidth=1.6];
+  edge [color="#3b5b7a", penwidth=1.6, arrowsize=0.8];
+  subgraph cluster_tx { label="Transmitter (glove)"; fontcolor="#34d399"; fontname="DejaVu Sans"; style="rounded,dashed"; color="#2b4766";
+    imu [label="IMU\n(accel + gyro)"];
+    tx  [label="Controller\n(transmitter)"];
+    rf1 [label="Wireless module", fillcolor="#1a1440", color="#a78bfa"];
+    imu -> tx -> rf1;
+  }
+  rf2 [label="Wireless module", fillcolor="#1a1440", color="#a78bfa"];
+  subgraph cluster_rx { label="Receiver (robot)"; fontcolor="#34d399"; fontname="DejaVu Sans"; style="rounded,dashed"; color="#2b4766";
+    rx  [label="Controller\n(receiver)"];
+    md  [label="Motor driver\n(L298N)"];
+    mot [label="DC geared motors"];
+  }
+  rf1 -> rf2 -> rx -> md -> mot;
+}
